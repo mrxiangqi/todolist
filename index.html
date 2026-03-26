@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ứng dụng todolist đơn giản bằng HTML, CSS và JavaScript với lưu trữ localStorage."
+    />
+    <title>Todo List Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-card" aria-labelledby="app-title">
+        <div class="hero">
+          <p class="eyebrow">Todo demo</p>
+          <h1 id="app-title">Quản lý công việc mỗi ngày</h1>
+          <p class="subtitle">
+            Một ứng dụng todo list gọn nhẹ để thêm việc cần làm, lọc theo trạng thái,
+            đánh dấu hoàn thành và lưu dữ liệu ngay trên trình duyệt.
+          </p>
+        </div>
+
+        <form class="todo-form" id="todo-form">
+          <label class="sr-only" for="todo-input">Nội dung công việc</label>
+          <input
+            id="todo-input"
+            type="text"
+            name="todo"
+            placeholder="Ví dụ: Hoàn thành landing page trước 17h"
+            autocomplete="off"
+            maxlength="120"
+          />
+          <button type="submit">Thêm công việc</button>
+        </form>
+
+        <section class="overview" aria-label="Thống kê công việc">
+          <div>
+            <p class="overview-label">Tiến độ hôm nay</p>
+            <strong class="overview-value" id="progress-value">0%</strong>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <span id="progress-bar-fill"></span>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <div class="status" id="todo-status">Bạn chưa có công việc nào.</div>
+          <div class="filters" role="group" aria-label="Lọc công việc">
+            <button class="filter-btn active" type="button" data-filter="all">Tất cả</button>
+            <button class="filter-btn" type="button" data-filter="active">Đang làm</button>
+            <button class="filter-btn" type="button" data-filter="completed">Hoàn thành</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="secondary-btn" id="clear-completed" type="button">
+            Xóa mục đã hoàn thành
+          </button>
+          <button class="ghost-btn" id="clear-all" type="button">Xóa toàn bộ</button>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">📝</div>
+          <h2>Chưa có công việc nào</h2>
+          <p>Hãy thêm việc đầu tiên để bắt đầu quản lý danh sách của bạn.</p>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-content">
+          <input type="checkbox" class="todo-checkbox" />
+          <span class="todo-text"></span>
+        </label>
+        <div class="todo-meta">
+          <span class="todo-badge"></span>
+          <button class="delete-btn" type="button" aria-label="Xóa công việc">✕</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
